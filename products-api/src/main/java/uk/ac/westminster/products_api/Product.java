@@ -41,6 +41,9 @@ public abstract class Product {
     }
 
     public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
         this.price = price;
     }
 //an abstract method has no body, each concrete subclass must provide it's own implementation
